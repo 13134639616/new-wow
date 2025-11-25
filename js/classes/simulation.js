@@ -256,6 +256,7 @@ class Simulation {
         let next = 0;
         let slamstep = 0;
         let stopstep = 0;
+        let justslammed = false;
 
         // determine when to use on use items
         let itemdelay = 0;
@@ -281,6 +282,7 @@ class Simulation {
                 this.player.itemtimer = 0;
             }
         }
+        this.player.updateHaste();
         if (player.auras.battleshout) player.auras.battleshout.use(true);
         this.player.timer = 0;
 
@@ -453,9 +455,9 @@ class Simulation {
                         if (delayedspell instanceof Slam) {
                             slamstep = step + delayedspell.casttime;
                             if (player.freeslam) slamstep = step;
-                            player.timer = 1500;
+                            player.timer = Math.max(delayedspell.casttime,(1500-(player.talents.impslam * 100)))+1;   //weird work around to get slam to always respect reaction time
                             player.heroicdelay = 0;
-                            player.nextswinghs = false;
+                            //player.nextswinghs = false;
                             next = 0;
                             /* start-log */ if (player.logging) this.player.log(`Casting Slam`); /* end-log */
                             continue;
@@ -517,15 +519,16 @@ class Simulation {
             }
 
             // Slam casting done
-            if (slamstep && step == slamstep) {
+            if (slamstep && step == slamstep && !justslammed) {
                 let done = player.cast(delayedspell, delayedheroic)
                 this.idmg += done;
                 if (delayedspell.offhandhit && player.oh) {
                     done = player.castoh(delayedspell);
                     this.idmg += done;
                 }
-                spellcheck = true;
+                spellcheck = true; //need to delay double slam in this area
                 slamstep = 0;
+                justslammed = false;
             }
 
             // Extra attacks
@@ -538,15 +541,28 @@ class Simulation {
                 player.batchedextras--;
             }
 
+           //     /* start-log */ if (player.logging) this.player.log(`what was ${next}? ${slamstep} ${player.spelldelay} SC${spellcheck}`); /* end-log */
             // Determine when next step should happen
             if (!slamstep) {
                 if (!player.mh.timer || (!player.spelldelay && spellcheck) || (!player.heroicdelay && spellcheck)) { next = 0; continue; }
                 next = Math.min(player.mh.timer, player.oh ? player.oh.timer : 9999);
+            //                    /* start-log */ if (player.logging) this.player.log(`what is 1 ${next} now? ${player.spelldelay}`); /* end-log */
                 if (player.spelldelay && (delayedspell.maxdelay - player.spelldelay) < next) next = delayedspell.maxdelay - player.spelldelay + 1;
+             //                   /* start-log */ if (player.logging) this.player.log(`what is 2 ${next} now? ${player.spelldelay}`); /* end-log */
                 if (player.heroicdelay && (delayedheroic.maxdelay - player.heroicdelay) < next) next = delayedheroic.maxdelay - player.heroicdelay + 1;
+             //                  /* start-log */ if (player.logging) this.player.log(`what is 3 ${next} now? ${player.spelldelay}`); /* end-log */
+                if (justslammed){
+                    //spellcheck = false;
+                    //player.spelldelay = 1; 
+                    //next = 0;
+                    canSpellQueue = false;
+                    justslammed = true;
+                                    /* start-log */ if (player.logging) this.player.log(`what is 4 ${next} now? ${player.spelldelay}`); /* end-log */
+                }
             }
             else {
-                next = slamstep - step;
+                next = slamstep - step; 
+       //                /* start-log */ if (player.logging) this.player.log(`what is ELSE ${next} now? ${player.spelldelay}`); /* end-log */
             }
 
             if (player.timer && player.timer < next) next = player.timer;

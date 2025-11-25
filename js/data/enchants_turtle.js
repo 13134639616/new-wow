@@ -385,6 +385,7 @@ var enchant = {
          "id": 18329,
          "name": "Arcanum of Rapidity",
          "haste": 1,
+         "castspeed": 1,
          "phase": 2,
          "r": 54
       },
@@ -543,6 +544,7 @@ var enchant = {
          "spellid": true,
          "name": "Sigil of Quickness",
          "haste": 2,
+         "castspeed": 2,
          "phase": 7
       },
       {
@@ -751,6 +753,7 @@ var enchant = {
          "spellid": true,
          "name": "Minor Haste",
          "haste": 1,
+         "castspeed": 1,
          "phase": 1
       },
       {
@@ -802,6 +805,7 @@ var enchant = {
          "id": 18329,
          "name": "Arcanum of Rapidity",
          "haste": 1,
+         "castspeed": 1,
          "phase": 2,
          "r": 54
       },
@@ -1056,7 +1060,7 @@ var sets = [
       bonus: [
          { count: 2, stats: { ap: 20 } },
          { count: 4, stats: { arp: 100 } },
-         { count: 6, stats: { haste: .02 } },
+         { count: 6, stats: { haste: .02, castspeed: .02} },
       ]
    },
    {
@@ -1074,7 +1078,7 @@ var sets = [
       items: [65024, 65025, 65026, 65027],
       bonus: [
          { count: 3, stats: { hit: 1, crit: 1 } },
-         { count: 4, stats: { haste: .02, ap: 40 } },
+         { count: 4, stats: { haste: .02, ap: 40, castspeed: .02} },
       ]
    },
    {
