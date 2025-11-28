@@ -81,8 +81,7 @@ var gear = {
       "phase": 7,
       "q": 4,
       "i": 92,
-      "id": 55114 //Need to use incorrect ID to avoid conflict with Dreadslayer Horns (vs Demons) 
-    },
+      "id": 55113
     {
       "name": "Forgotten Hide Helm",
       "source": "UpperKara",
@@ -5950,7 +5949,7 @@ var gear = {
       "phase": 1,
       "q": 4,
       "i": 62,
-      "id": 145541
+      "id": 14554
     },
     {
       "name": "Conqueror's Legguards",
