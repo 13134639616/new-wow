@@ -4704,9 +4704,9 @@ var gear = {
     {
       "name": "Sash of the Grand Betrayal",
       "sta": 16,
-	    "ap": 52,
+	    "ap": 46,
       "ac": 152,
-      "crit": 1,
+      "crit": 2,
       "haste": 2,
       "phase": 7,
       "source": "UpperKara",
